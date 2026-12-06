@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Software Site Notes</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap">
+<style>
+/* Layout: single reading column, one card per page section, sticky section rail on top */
+:root{
+  --paper:#fbfaf7; --card:#ffffff; --ink:#15202b; --muted:#5d6b78;
+  --line:#e2e0d9; --navy:#1e405c; --lime:#8aa829; --lime-soft:#f1f6e2;
+  --font-ui:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-mono:ui-monospace,"SFMono-Regular",Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#11161b; --card:#182028; --ink:#e9edf1; --muted:#9aa8b5;
+    --line:#2a343e; --navy:#8fc0e4; --lime:#b6d95a; --lime-soft:#1e2a16;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#11161b; --card:#182028; --ink:#e9edf1; --muted:#9aa8b5;
+  --line:#2a343e; --navy:#8fc0e4; --lime:#b6d95a; --lime-soft:#1e2a16;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--font-ui);margin:0;
+     font-size:17px;line-height:1.62;-webkit-text-size-adjust:100%}
+.wrap{max-width:46rem;margin:0 auto;
+      padding-left:max(16px,env(safe-area-inset-left,0px));
+      padding-right:max(16px,env(safe-area-inset-right,0px));
+      padding-block:0 4rem}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);
+             z-index:10;background:var(--paper)}
+
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--paper);
+           border-bottom:1px solid var(--line)}
+.top .wrap{padding-block:.7rem}
+.railrow{display:flex;align-items:center;gap:.75rem;min-width:0}
+.brand{font-size:.78rem;letter-spacing:.09em;text-transform:uppercase;font-weight:700;
+       color:var(--muted);white-space:nowrap}
+.chips{display:flex;gap:.3rem;overflow-x:auto;scrollbar-width:none;min-width:0;padding-bottom:2px}
+.chips::-webkit-scrollbar{display:none}
+.chips a{flex:0 0 auto;display:grid;place-items:center;min-width:1.9rem;height:1.9rem;padding:0 .4rem;
+         border:1px solid var(--line);border-radius:.45rem;text-decoration:none;
+         color:var(--muted);font:600 .82rem/1 var(--font-mono);background:var(--card)}
+.chips a:hover,.chips a:focus-visible{border-color:var(--navy);color:var(--navy)}
+
+h1{font-size:1.9rem;line-height:1.15;margin:2.2rem 0 .3rem;text-wrap:balance;letter-spacing:-.015em}
+.sub{color:var(--muted);margin:0 0 2rem;font-size:.98rem}
+.sub b{color:var(--ink);font-weight:600}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:.7rem;
+      padding:1.3rem 1.25rem;margin-bottom:1.1rem;scroll-margin-top:5.5rem}
+.head{display:flex;align-items:baseline;gap:.7rem;margin-bottom:.85rem}
+.num{font:700 .8rem/1 var(--font-mono);color:var(--lime);background:var(--lime-soft);
+     padding:.38rem .5rem;border-radius:.35rem;flex:0 0 auto}
+.head h2{font-size:1.18rem;margin:0;color:var(--navy);letter-spacing:-.01em;min-width:0}
+.say p{margin:0 0 .75rem}
+.say p:last-child{margin-bottom:0}
+.say b{font-weight:700;color:var(--navy)}
+.say ul,.say ol{margin:0 0 .75rem;padding-left:1.35rem}
+.say li{margin-bottom:.45rem}
+.say li:last-child{margin-bottom:0}
+.say ol li::marker{color:var(--lime);font:700 .9rem var(--font-mono)}
+.say ul li::marker{color:var(--lime)}
+.say > :last-child{margin-bottom:0}
+.ask{margin-top:1.1rem;padding-top:.95rem;border-top:1px dashed var(--line)}
+.ask h3{margin:0 0 .6rem;font-size:.74rem;letter-spacing:.11em;text-transform:uppercase;
+        color:var(--muted);font-weight:700}
+.ask ul{margin:0;padding-left:1.2rem}
+.ask li{margin-bottom:.55rem;color:var(--muted);font-size:.97rem}
+.ask li:last-child{margin-bottom:0}
+.ask b{color:var(--ink);font-weight:600}
+footer{color:var(--muted);font-size:.9rem;border-top:1px solid var(--line);
+       margin-top:2rem;padding-top:1.2rem}
+@media (max-width:420px){ body{font-size:16px} h1{font-size:1.6rem} .brand{display:none} }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="railrow">
+      <span class="brand">Jump to</span>
+      <nav class="chips" aria-label="Jump to section">
+        <a href="#top">top</a><a href="#s1">01</a><a href="#s2">02</a><a href="#s3">03</a>
+        <a href="#s4">04</a><a href="#s5">05</a><a href="#s6">06</a><a href="#s7">07</a>
+        <a href="#s8">08</a><a href="#s9">09</a><a href="#s10">10</a><a href="#s11">11</a>
+        <a href="#end">end</a>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <h1>Software Site Notes</h1>
+  <p class="sub">Notes keyed to the sections on the <b>Hybrid Body software</b> page, in order as you scroll. What to say on top, more to pull from underneath.</p>
+
+  <section class="card" id="top">
+    <div class="head"><span class="num">TOP</span><h2>Imagined movement, decoded</h2></div>
+    <div class="say">
+      <p>hi everyone!! so this is the <b>software side of the bci headset</b>, which is the part i've been in charge of this semester. everything's on this page, so you can scroll back through it after.</p>
+      <p>the short version of what we're building: someone <b>imagines moving their right hand or their feet</b>, without actually moving, and our python code turns that into a <b>control signal for an assistive device</b>.</p>
+      <p>the scope on the right is an illustration, but it shows the thing the whole decoder is built around. when you imagine moving your right hand, <b>the rhythm over the left side of your head, c3, gets quieter</b>, and that drop is what we're teaching the model to spot.</p>
+    </div>
+    <div class="ask">
+      <h3>More to say</h3>
+      <ul>
+        <li>the three numbers up top: <b>8 to 30 hz</b> is the band we filter to, <b>91.1%</b> is what a decoder trained on one person gets, and <b>3 seconds</b> is the latency budget from the nov 4 hardware discussion.</li>
+        <li>this is a <b>consumer-grade</b> headset, not research-grade. research hardware is around <b>$1,300</b>, and the cost target we're designing to is <b>$100 to 200</b>.</li>
+        <li>we're aiming for <b>1 to 2 degrees of freedom</b>, which is dr. moran's practical ceiling for non-invasive bci.</li>
+        <li><b>hardware owns</b> acquisition, electrode placement and the frame. <b>software owns</b> signal processing and classifying the motor intention.</li>
+        <li>this page has two jobs: a status update for today, and the handoff for whoever picks this up in the spring, since i'll be in madrid.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="card" id="s1">
+    <div class="head"><span class="num">01</span><h2>How the decoder works</h2></div>
+    <div class="say">
+      <p>this is how the decoder works, step by step. it's all one object, <b>MIDecoder in src/pipeline.py</b>, which trains offline and then predicts live from the same object.</p>
+      <ol>
+        <li><b>record</b>: the openbci cyton streams 8 channels at 250 hz while cues on a screen tell the person what to imagine.</li>
+        <li><b>filter</b>: we keep 8 to 30 hz, the mu and beta rhythms.</li>
+        <li><b>epoch</b>: we cut out 0.5 to 3.5 seconds after each cue, and that's the window that gets classified.</li>
+        <li><b>csp</b>, common spatial patterns, finds the channel combinations whose power differs most between the two movements, so each trial turns into a few numbers.</li>
+        <li><b>lda</b> draws a line between the two classes.</li>
+        <li><b>output</b>: live, it only acts when it's over <b>0.6 confidence</b>. right now that means moving a cursor on my laptop.</li>
+      </ol>
+    </div>
+    <div class="ask">
+      <h3>More to say</h3>
+      <ul>
+        <li><b>csp plus lda</b> is our baseline, and we decided not to build a custom algorithm from scratch. dr. moran's line was that for motor imagery, <b>"everything's been solved."</b></li>
+        <li>the raw signal is about <b>7 µV</b>, which is tiny and really susceptible to household electrical noise, so the filter step matters a lot.</li>
+        <li>the pictures on this section show what each step does. they're illustrations, <b>not our recorded data</b>.</li>
+        <li>the live loop in <b>run_decoder.py</b> is a ring buffer, then the bandpass, then predict.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="card" id="s2">
+    <div class="head"><span class="num">02</span><h2>What's in the repo</h2></div>
+    <div class="say">
+      <p>everything lives in <b>jacqchuang09/hybrid-body-bci</b>. the thing to remember is there's <b>one deliverable, src/pipeline.py</b>, and everything else is tooling around it.</p>
+      <ul>
+        <li><b>loader.py</b> is the one place data comes in, whether it's a recorded session or a public dataset.</li>
+        <li><b>contract.py</b> holds every format constant.</li>
+        <li><b>train_decoder.py</b> trains and saves a decoder.</li>
+      </ul>
+      <p>the pink pills are what's not done yet:</p>
+      <ul>
+        <li><b>the benchmark doesn't measure timing</b> yet.</li>
+        <li>the electrode comparison <b>needs a 3-channel set</b>.</li>
+        <li><b>record_session.py and stream_cyton.py have never run on the actual board</b>.</li>
+      </ul>
+    </div>
+    <div class="ask">
+      <h3>More to say</h3>
+      <ul>
+        <li><b>run_decoder.py</b> works as a laptop demo, but it's the wrong target, cuz the nov 4 plan puts the decoder on a dedicated receiver, not a computer.</li>
+        <li><b>stream_cyton.py</b> handles the µV to V conversion that MNE needs. the BrainFlow native library just wasn't installed when we tested it.</li>
+        <li>hardware on hand is the <b>cyton</b>, 8 channels at 250 hz and 24-bit, on loan from dr. shannon cheng, plus an <b>ultracortex mark iv</b> frame. the cyton has a 3-axis accelerometer and no gyroscope.</li>
+        <li>there are <b>two local commits</b> that still need to be pushed from my machine.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="card" id="s3">
+    <div class="head"><span class="num">03</span><h2>The data contract</h2></div>
+    <div class="say">
+      <ul>
+        <li>every recording session saves the <b>same four files</b>: raw.csv, events.csv, montage.json and session.json.</li>
+        <li>the marker codes are <b>1 for right hand, 2 for feet, 3 for rest</b>, and <b>9 for a block boundary</b>.</li>
+        <li>for each trial, a cue shows up at zero, and we decode the window from <b>0.5 to 3.5 seconds after it</b>. at 250 hz that's <b>750 samples</b> per window.</li>
+      </ul>
+    </div>
+    <div class="ask">
+      <h3>More to say</h3>
+      <ul>
+        <li>all of this lives in <b>src/contract.py</b> and nothing else hardcodes it, so if a format changes you change it there and the rest follows.</li>
+        <li>record_session.py shows <b>graz-paradigm cues</b> on a fullscreen display and writes these four files.</li>
+        <li><b>--synthetic --no-display</b> rehearses a whole recording session with no hardware, which is the easiest way to see the format for yourself.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="card" id="s4">
+    <div class="head"><span class="num">04</span><h2>What we learned</h2></div>
+    <div class="say">
+      <p>this is the result i'd want everyone to take into hardware conversations.</p>
+      <ul>
+        <li><b>moving the electrodes changes accuracy by 16.5 points</b>. the ultracortex as it ships out of the box is at <b>53.3%</b>, which is basically chance, and putting the 8 channels over the <b>motor cortex gets 69.8%</b>.</li>
+        <li><b>swapping the algorithm only changes it by about 7.</b></li>
+      </ul>
+      <p>so <b>where the electrodes sit matters way more than which algorithm we pick.</b></p>
+    </div>
+    <div class="ask">
+      <h3>More to say</h3>
+      <ul>
+        <li>this is <b>physionet motor movement/imagery</b> data, subjects 1 to 5, imagined left versus right hand. chance is about <b>51.6%</b>.</li>
+        <li><b>eight algorithms</b> were scored: csp with lda, random forest, logistic regression and svm, plus covariance with tangent space and logreg, mdm, tangent space with svm, and logvar with lda. every one landed within about 7 points of the others.</li>
+        <li><b>c3/cz/c4, just three electrodes, got 56.9%.</b> that matters cuz three electrodes is the range hardware has been discussing.</li>
+        <li>these numbers are <b>pooled across five people</b>, which is a harder problem than the one the device actually has to solve.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="card" id="s5">
+    <div class="head"><span class="num">05</span><h2>What the chart can't show</h2></div>
+    <div class="say">
+      <p>three things the chart can't show:</p>
+      <ol>
+        <li><b>a decoder trained on one person hits 91.1%</b>. since the device gets calibrated per user, that's the number that actually matters.</li>
+        <li><b>calibration is cheap</b>. the microstate paper reports around <b>400 seconds</b> to reach 80%, so under seven minutes of setup.</li>
+        <li><b>nothing here is timed</b>. every number is accuracy, and against a 3-second budget on a small receiver, that's only half the answer.</li>
+      </ol>
+    </div>
+    <div class="ask">
+      <h3>More to say</h3>
+      <ul>
+        <li>the 91.1% is <b>plus or minus 8.3</b>, on physionet subject 2 with the motor8 channels, where chance was 51.1%.</li>
+        <li>the microstate paper gets an <b>89% peak with transfer learning</b>.</li>
+        <li>the timing gap is the first thing i'd fix, and it's coming up in a couple sections.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="card" id="s6">
+    <div class="head"><span class="num">06</span><h2>Code vs. the plan</h2></div>
+    <div class="say">
+      <p>honest status: the code is the <b>right machinery built against the wrong target</b>. three assumptions in it don't match what we agreed on nov 4:</p>
+      <ul>
+        <li>the code assumes <b>a laptop</b>, but the plan puts the decoder on <b>a dedicated receiver</b>.</li>
+        <li>the code uses <b>8 channels</b>, but the plan is discussing <b>three</b>.</li>
+        <li>the benchmark only scores <b>accuracy</b>, but the plan says algorithms get scored on <b>accuracy and speed, under 3 seconds</b>.</li>
+      </ul>
+      <p>the good news is <b>the cheapest fix is one afternoon</b>. add a timing loop to the benchmark and a 3-channel set, and then the repo actually helps pick our hardware.</p>
+    </div>
+    <div class="ask">
+      <h3>More to say</h3>
+      <ul>
+        <li><b>none of this makes the existing work wasted.</b> the loader, the data contract, the cv-safe pipeline and the recording script all still work after the target changes.</li>
+        <li>the nov 4 notes say <b>algorithm choice determines the hardware spec</b>, and that a faster but less accurate method might win. that's why timing matters so much.</li>
+        <li>the transmitter sends to its own receiver instead of a phone or computer, so a user doesn't need to own either. that's why the decoder <b>can't assume a laptop</b>.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="card" id="s7">
+    <div class="head"><span class="num">07</span><h2>What's settled</h2></div>
+    <div class="say">
+      <p>these five are decided:</p>
+      <ol>
+        <li><b>the band is 8 to 30 hz</b>, mu and beta only, and that's the one number the hardware team needs for the low-pass filter.</li>
+        <li>we're <b>not writing an algorithm from scratch</b>.</li>
+        <li>the decoder is <b>trained per person</b>.</li>
+        <li><b>csp plus lda is the baseline</b> anything else has to beat.</li>
+        <li><b>the algorithm layer stays modular</b>, so we can swap the model later without redesigning hardware.</li>
+      </ol>
+    </div>
+    <div class="ask">
+      <h3>More to say</h3>
+      <ul>
+        <li>the band decision <b>closes the open question</b> from the nov 4 pipeline meeting.</li>
+        <li>on per person: the microstate paper gets <b>89% only after retraining</b> on the new person, and <b>48% without</b>. so public data is for building the machinery, not for shipping a model.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="card" id="s8">
+    <div class="head"><span class="num">08</span><h2>Still open</h2></div>
+    <div class="say">
+      <p>these are still open, and some of them need you guys:</p>
+      <ol>
+        <li>for hardware: <b>which electrode positions can the ultracortex frame actually hold?</b> the 69.8% assumes motor cortex, so if the frame can't hold those spots, that number doesn't apply.</li>
+        <li>for software: <b>does bci2000 already have an openbci driver?</b></li>
+        <li><b>three or eight electrodes</b> is a joint call between hardware and software.</li>
+        <li>the highlighted one is the big one for today: <b>what is software actually delivering?</b></li>
+        <li><b>15 to 30% of people produce no usable motor imagery signal</b> at all, so do we want the device to have a fallback?</li>
+      </ol>
+    </div>
+    <div class="ask">
+      <h3>More to say</h3>
+      <ul>
+        <li><b>bci2000</b> was dr. moran's main recommendation, using it for acquisition and decoding instead of building our own. the plan was one week of exploring it, and that hasn't been reported back yet.</li>
+        <li><b>three versus eight</b> changes both the montage work and the cost target. the nov 4 notes discuss three, and the code assumes eight.</li>
+        <li>the deliverable question was already flagged on nov 4, and it's <b>why some work got built that nobody asked for</b>.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="card" id="s9">
+    <div class="head"><span class="num">09</span><h2>Next steps</h2></div>
+    <div class="say">
+      <p>here's the order:</p>
+      <ol>
+        <li>tell hardware the band is 8 to 30 hz.</li>
+        <li>add timing to the benchmark.</li>
+        <li>add a 3-channel montage and re-run.</li>
+        <li>find out what the ultracortex frame physically supports, which decides whether the montage numbers mean anything.</li>
+        <li>spend the week on bci2000, then ask dr. moran for the intro to peter brunner.</li>
+        <li>get the cyton streaming and record one real session.</li>
+        <li>push my two local commits.</li>
+      </ol>
+      <p>the first three are mine and <b>need nobody</b>.</p>
+    </div>
+    <div class="ask">
+      <h3>More to say</h3>
+      <ul>
+        <li><b>step five could make two through six unnecessary.</b> if bci2000 already does acquisition and decoding for this board, our effort moves to the application layer, which is what dr. moran actually advised. so it's worth doing before we sink more time into custom code.</li>
+        <li><b>step one</b> has been sitting unsent since nov 4, and it unblocks the hardware filter design.</li>
+        <li>record_session.py has <b>never touched a board</b>, so until step six happens, the recording half of the pipeline is unverified.</li>
+        <li>the checkboxes on the page only save in your own browser, so they're just for your own tracking.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="card" id="s10">
+    <div class="head"><span class="num">10</span><h2>One decision</h2></div>
+    <div class="say">
+      <p>so the one decision i'd love us to make today: <b>what is software actually delivering?</b> a benchmark, a classifier, or both?</p>
+      <p>every next step depends on that answer, and i'd rly like it <b>settled before i leave</b>, so whoever picks this up knows what done looks like.</p>
+    </div>
+    <div class="ask">
+      <h3>More to say</h3>
+      <ul>
+        <li>this has been <b>unclear since nov 4</b>, and it's the reason effort has gone into work nobody asked for.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="card" id="s11">
+    <div class="head"><span class="num">11</span><h2>Spring handoff</h2></div>
+    <div class="say">
+      <p>this part is for whoever takes over in the spring:</p>
+      <ul>
+        <li><b>start at src/contract.py</b>, cuz every format assumption is in that one file.</li>
+        <li><b>src/pipeline.py is the deliverable.</b> the analysis scripts around it are for gathering evidence.</li>
+        <li>the one trap: <b>csp has to be fit inside each cross-validation fold</b>. if you fit it outside, accuracy goes up <b>10 to 20 points</b> from pure leakage, and a refactor can break this without anyone noticing.</li>
+      </ul>
+    </div>
+    <div class="ask">
+      <h3>More to say</h3>
+      <ul>
+        <li><b>public data is for building the machinery.</b> if you train on physionet and run it on a teammate's head, you'll get chance and be really confused.</li>
+        <li><b>--synthetic --no-display</b> is a good first thing to run, it rehearses a session with no hardware.</li>
+        <li><b>zip .dat files before sending them.</b> ricky's blink recording got destroyed by a utf-8 round-trip, 74% of the data body got replaced and it couldn't be recovered. the header survived, the signal didn't.</li>
+        <li>i want to get a <b>one-page readme</b> into the repo before i go, saying which script to run first and in what order.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="card" id="end">
+    <div class="head"><span class="num">END</span><h2>Who to ask</h2></div>
+    <div class="say">
+      <p>and who to ask, on the team:</p>
+      <ul>
+        <li><b>kyle</b> asked for the benchmark and has the openbci headset.</li>
+        <li><b>lucy</b> is working on getting the cyton streaming.</li>
+        <li><b>ricky</b> has been our test subject.</li>
+        <li><b>sachin</b> is the team contact.</li>
+      </ul>
+      <p>outside the team:</p>
+      <ul>
+        <li><b>dr. moran</b> recommended bci2000 and offered to introduce us to <b>peter brunner</b>, who maintains it.</li>
+        <li><b>dr. shannon cheng</b> lent us the board.</li>
+      </ul>
+      <p>that's everything, thank you!! happy to take any questions.</p>
+    </div>
+    <div class="ask">
+      <h3>More to say</h3>
+      <ul>
+        <li>the <b>brunner intro is honestly the highest-leverage thing on this list</b>, and it's waiting on that one week of bci2000 work.</li>
+        <li>brunner could <b>validate or flag the openbci board choice</b> for us.</li>
+        <li>dr. moran's own work went from <b>64 electrodes down to 6</b> for market, and he said with precise targeting <b>1 to 2</b> can be enough.</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>Software lead: Jacqueline Chuang &middot; Hybrid Body Robotics &middot; Repo: jacqchuang09/hybrid-body-bci</footer>
+</main>
+
+</body>
+</html>
