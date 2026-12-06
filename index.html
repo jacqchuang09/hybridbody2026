@@ -466,7 +466,7 @@ code { background: rgba(30,27,30,.06); padding: 1px 5px; }
       <figure class="scope reveal" style="--d:2" aria-label="Live-style EEG traces from three electrodes with the decoder's current guess">
         <div class="scope-top"><span class="dot-live"></span><span>C3 · Cz · C4</span><span class="scope-out">Decoder: <b id="heroGuess">rest</b></span></div>
         <svg id="heroSvg" viewBox="0 0 560 300" role="img" aria-label="Three scrolling EEG traces"></svg>
-        <figcaption>Illustration. When someone imagines moving their right hand, the rhythm over the left side of the head (C3) quiets down. That drop is what the decoder learns to spot.</figcaption>
+        <figcaption>Illustration: imagining a right-hand movement quiets C3. The decoder learns to spot that drop.</figcaption>
       </figure>
     </div>
   </div>
@@ -478,7 +478,7 @@ code { background: rgba(30,27,30,.06); padding: 1px 5px; }
   <div class="wrap">
     <div class="head">
       <div><p class="kick reveal">01 · How the decoder works</p><h2 class="reveal" style="--d:1">Six steps, <span class="gt">one object.</span></h2></div>
-      <p class="pl reveal" style="--d:2">MIDecoder in <code>src/pipeline.py</code> trains offline and predicts live from the same object. Click through what happens to the signal.</p>
+      <p class="pl reveal" style="--d:2">Click a step to see the signal.</p>
     </div>
     <div class="grid g-pipe">
       <div class="reveal" style="--d:2">
@@ -508,24 +508,24 @@ code { background: rgba(30,27,30,.06); padding: 1px 5px; }
   <div class="wrap">
     <div class="head">
       <div><p class="kick reveal">02 · What’s in the repo</p><h2 class="reveal" style="--d:1">One deliverable, <span class="gt">plus the tools around it.</span></h2></div>
-      <p class="pl reveal" style="--d:2">Everything lives in <code>jacqchuang09/hybrid-body-bci</code>. Two local commits still need pushing.</p>
+      <p class="pl reveal" style="--d:2"><code>jacqchuang09/hybrid-body-bci</code></p>
     </div>
     <div class="deliv reveal" style="--d:2">
       <div><p class="lab">The deliverable</p><p class="fn">src/pipeline.py</p></div>
-      <p>MIDecoder: CSP + LDA. CSP is fit inside each cross-validation fold so labels can’t leak.</p>
+      <p>MIDecoder: CSP + LDA. Trains offline, predicts live.</p>
       <span class="pill ok">Validated on real data</span>
     </div>
     <div class="files reveal" style="--d:3">
-      <div class="f"><p class="fn">src/loader.py</p><p class="fd">The one data entry point. Loads a session or public dataset, epochs it, yields live windows.</p><span class="pill ok">Working</span></div>
-      <div class="f"><p class="fn">src/contract.py</p><p class="fd">Every format constant in one place: markers, channels, sample rate, band, timing.</p><span class="pill ok">Working</span></div>
-      <div class="f"><p class="fn">scripts/train_decoder.py</p><p class="fd">Trains and saves a decoder from PhysioNet, public, session or synthetic data.</p><span class="pill ok">Working</span></div>
-      <div class="f"><p class="fn">scripts/benchmark_pipelines.py</p><p class="fd">Scores 8 algorithms on identical trials and folds. Accuracy only.</p><span class="pill warn">Needs timing</span></div>
-      <div class="f"><p class="fn">scripts/mi_analysis.py</p><p class="fd">Compares electrode subsets: all 64, motor 8, stock 8, C3/Cz/C4.</p><span class="pill warn">Needs a 3-channel set</span></div>
-      <div class="f"><p class="fn">scripts/record_session.py</p><p class="fd">Runs a recording with on-screen cues and writes the four contract files.</p><span class="pill warn">Never run on a board</span></div>
-      <div class="f"><p class="fn">scripts/stream_cyton.py</p><p class="fd">BrainFlow wrapper for the Cyton, including the µV to V conversion MNE needs.</p><span class="pill warn">Untested</span></div>
-      <div class="f"><p class="fn">scripts/run_decoder.py</p><p class="fd">Live loop that moves the cursor. Works as a laptop demo.</p><span class="pill warn">Wrong target</span></div>
+      <div class="f"><p class="fn">src/loader.py</p><p class="fd">The one place data comes in.</p><span class="pill ok">Working</span></div>
+      <div class="f"><p class="fn">src/contract.py</p><p class="fd">Every format constant.</p><span class="pill ok">Working</span></div>
+      <div class="f"><p class="fn">scripts/train_decoder.py</p><p class="fd">Trains and saves a decoder.</p><span class="pill ok">Working</span></div>
+      <div class="f"><p class="fn">scripts/benchmark_pipelines.py</p><p class="fd">Scores 8 algorithms on accuracy.</p><span class="pill warn">Needs timing</span></div>
+      <div class="f"><p class="fn">scripts/mi_analysis.py</p><p class="fd">Compares electrode subsets.</p><span class="pill warn">Needs a 3-channel set</span></div>
+      <div class="f"><p class="fn">scripts/record_session.py</p><p class="fd">Records a session with on-screen cues.</p><span class="pill warn">Never run on a board</span></div>
+      <div class="f"><p class="fn">scripts/stream_cyton.py</p><p class="fd">Streams from the Cyton.</p><span class="pill warn">Untested</span></div>
+      <div class="f"><p class="fn">scripts/run_decoder.py</p><p class="fd">Live loop that moves a cursor.</p><span class="pill warn">Wrong target</span></div>
     </div>
-    <p class="cap reveal" style="--d:4">Hardware on loan: OpenBCI Cyton (8 channels, 250 Hz, 24-bit) and an Ultracortex Mark IV frame.</p>
+    <p class="cap reveal" style="--d:4">Hardware: OpenBCI Cyton and Ultracortex Mark IV frame.</p>
   </div>
 </section>
 
@@ -534,7 +534,7 @@ code { background: rgba(30,27,30,.06); padding: 1px 5px; }
   <div class="wrap">
     <div class="head">
       <div><p class="kick reveal">03 · The data contract</p><h2 class="reveal" style="--d:1">Every session, <span class="gt">same four files.</span></h2></div>
-      <p class="pl reveal" style="--d:2">All of it is defined in <code>src/contract.py</code>. Nothing else hardcodes these values.</p>
+      <p class="pl reveal" style="--d:2">Defined once in <code>src/contract.py</code>.</p>
     </div>
     <div class="grid g-con">
       <div class="folder reveal" style="--d:2">
@@ -588,7 +588,7 @@ code { background: rgba(30,27,30,.06); padding: 1px 5px; }
       </div>
       <div class="axis" id="axis"></div>
     </div>
-    <p class="cap reveal" style="--d:3">PhysioNet Motor Movement/Imagery, subjects 1–5, imagined left vs right hand. Electrode row uses CSP + LDA; algorithm row uses the 8 motor-cortex channels. Dashed line is chance (51.6%).</p>
+    <p class="cap reveal" style="--d:3">PhysioNet, subjects 1–5, imagined left vs right hand. Dashed line is chance (51.6%).</p>
   </div>
 </section>
 
@@ -597,9 +597,9 @@ code { background: rgba(30,27,30,.06); padding: 1px 5px; }
   <div class="wrap">
     <div class="head"><div><p class="kick reveal">05 · What the chart can’t show</p><h2 class="reveal" style="--d:1">Three numbers <span class="gt">behind the chart.</span></h2></div></div>
     <div class="ev-grid">
-      <div class="ev grad3 reveal" style="--d:1"><p class="lab">Per person</p><p class="big">91.1%</p><p>A decoder trained on one person (PhysioNet subject 2, chance 51.1%). The device is calibrated per user, so this is the number that matters.</p></div>
-      <div class="ev reveal" style="--d:2"><p class="lab">Calibration</p><p class="big">~400 s</p><p>Reported calibration to reach 80% accuracy. Under seven minutes of setup is a fair ask.</p></div>
-      <div class="ev ink reveal" style="--d:3"><p class="lab">Timing</p><p class="big">0</p><p>Speed measurements so far. Every number here is accuracy, which is half the answer against a 3-second budget.</p></div>
+      <div class="ev grad3 reveal" style="--d:1"><p class="lab">Per person</p><p class="big">91.1%</p><p>Trained on one person. The device is calibrated per user, so this is the number that matters.</p></div>
+      <div class="ev reveal" style="--d:2"><p class="lab">Calibration</p><p class="big">~400 s</p><p>Calibration to reach 80% accuracy.</p></div>
+      <div class="ev ink reveal" style="--d:3"><p class="lab">Timing</p><p class="big">0</p><p>Speed measurements so far. Everything is accuracy.</p></div>
     </div>
   </div>
 </section>
@@ -609,7 +609,6 @@ code { background: rgba(30,27,30,.06); padding: 1px 5px; }
   <div class="wrap">
     <div class="head">
       <div><p class="kick reveal">06 · Code vs. the plan</p><h2 class="reveal" style="--d:1">Right machinery, <span class="gt">wrong target.</span></h2></div>
-      <p class="pl reveal" style="--d:2">The pipeline works, but three assumptions in the code don’t match what we agreed on Nov 4.</p>
     </div>
     <div class="tblwrap reveal" style="--d:2">
       <table class="tbl big">
@@ -621,7 +620,7 @@ code { background: rgba(30,27,30,.06); padding: 1px 5px; }
         </tbody>
       </table>
     </div>
-    <div class="fix reveal" style="--d:3"><p class="lab">The cheapest fix: one afternoon</p><p>Add a timing loop to <code>benchmark_pipelines.py</code> and a 3-channel set to the montage comparison. Then the repo picks our hardware instead of just running on my laptop.</p></div>
+    <div class="fix reveal" style="--d:3"><p class="lab">The cheapest fix: one afternoon</p><p>Add timing to <code>benchmark_pipelines.py</code> and a 3-channel set to the montage comparison.</p></div>
   </div>
 </section>
 
@@ -630,11 +629,11 @@ code { background: rgba(30,27,30,.06); padding: 1px 5px; }
   <div class="wrap">
     <div class="head"><div><p class="kick reveal">07 · What’s settled</p><h2 class="reveal" style="--d:1">Five decisions <span class="gt">we’re not revisiting.</span></h2></div></div>
     <div class="settle">
-      <div class="st big grad3 reveal" style="--d:1"><p class="lab">Signal band</p><p class="hz">8–30 Hz</p><p>Mu and beta only. The one number hardware needs for the low-pass filter.</p></div>
-      <div class="st reveal" style="--d:2"><b>No algorithm from scratch</b><p>Use established pipelines. Dr. Moran: for motor imagery, “everything’s been solved.”</p></div>
-      <div class="st reveal" style="--d:3"><b>Trained per person</b><p>48% without retraining on the new person, 89% with.</p></div>
+      <div class="st big grad3 reveal" style="--d:1"><p class="lab">Signal band</p><p class="hz">8–30 Hz</p><p>Mu and beta only. Hardware needs this for the filter.</p></div>
+      <div class="st reveal" style="--d:2"><b>No algorithm from scratch</b><p>Use established pipelines.</p></div>
+      <div class="st reveal" style="--d:3"><b>Trained per person</b><p>48% without retraining, 89% with.</p></div>
       <div class="st ink reveal" style="--d:4"><b>CSP + LDA is the baseline</b><p>Anything else has to beat it.</p></div>
-      <div class="st reveal" style="--d:5"><b>The algorithm stays modular</b><p>Swap the model later without redesigning hardware.</p></div>
+      <div class="st reveal" style="--d:5"><b>The algorithm stays modular</b><p>Swap the model without redesigning hardware.</p></div>
     </div>
   </div>
 </section>
@@ -663,7 +662,7 @@ code { background: rgba(30,27,30,.06); padding: 1px 5px; }
   <div class="wrap">
     <div class="head">
       <div><p class="kick reveal">09 · Next steps</p><h2 class="reveal" style="--d:1">Seven steps, <span class="gt">in order.</span></h2></div>
-      <p class="pl reveal" style="--d:2">Tick them off as they’re done. Checks are saved in this browser only.</p>
+      <p class="pl reveal" style="--d:2">Tick them off as they’re done.</p>
     </div>
     <ol class="todo reveal" style="--d:2" id="todo">
       <li><label><input type="checkbox"><i>1</i><span>Tell hardware the band is 8–30 Hz</span><em>needs nobody</em></label></li>
@@ -692,15 +691,15 @@ code { background: rgba(30,27,30,.06); padding: 1px 5px; }
   <div class="wrap">
     <div class="head">
       <div><p class="kick reveal">11 · Spring handoff</p><h2 class="reveal" style="--d:1">Six things to know <span class="gt">before you touch the code.</span></h2></div>
-      <p class="pl reveal" style="--d:2">I’m in Madrid next semester, so this is for whoever picks it up.</p>
+      <p class="pl reveal" style="--d:2">For whoever picks this up in spring.</p>
     </div>
     <div class="tips">
-      <div class="tip reveal" style="--d:1"><i>1</i><div><b>Start at <code>src/contract.py</code></b><p>Every format assumption is in that one file. Change it there and the rest follows.</p></div></div>
-      <div class="tip reveal" style="--d:2"><i>2</i><div><b><code>src/pipeline.py</code> is the deliverable</b><p>The analysis scripts around it are for gathering evidence.</p></div></div>
-      <div class="tip ink reveal" style="--d:3"><i>3</i><div><b>Fit CSP inside each fold</b><p>Fit it outside cross-validation and accuracy inflates by 10–20 points. A refactor can break this silently.</p></div></div>
-      <div class="tip reveal" style="--d:4"><i>4</i><div><b>Public data builds the machinery</b><p>Train on PhysioNet and run on a teammate’s head and you’ll get chance.</p></div></div>
-      <div class="tip reveal" style="--d:5"><i>5</i><div><b>Rehearse with no hardware</b><p><code>--synthetic --no-display</code> runs a full fake session. Good first thing to run.</p></div></div>
-      <div class="tip reveal" style="--d:6"><i>6</i><div><b>Zip <code>.dat</code> files before sending</b><p>A UTF-8 round-trip wiped 74% of Ricky’s blink recording.</p></div></div>
+      <div class="tip reveal" style="--d:1"><i>1</i><div><b>Start at <code>src/contract.py</code></b><p>Every format assumption lives there.</p></div></div>
+      <div class="tip reveal" style="--d:2"><i>2</i><div><b><code>src/pipeline.py</code> is the deliverable</b><p>The scripts around it gather evidence.</p></div></div>
+      <div class="tip ink reveal" style="--d:3"><i>3</i><div><b>Fit CSP inside each fold</b><p>Otherwise accuracy inflates by 10–20 points.</p></div></div>
+      <div class="tip reveal" style="--d:4"><i>4</i><div><b>Public data builds the machinery</b><p>A PhysioNet model on a teammate gets chance.</p></div></div>
+      <div class="tip reveal" style="--d:5"><i>5</i><div><b>Rehearse with no hardware</b><p><code>--synthetic --no-display</code> runs a fake session.</p></div></div>
+      <div class="tip reveal" style="--d:6"><i>6</i><div><b>Zip <code>.dat</code> files before sending</b><p>A UTF-8 round-trip wiped 74% of one recording.</p></div></div>
     </div>
   </div>
 </section>
@@ -941,12 +940,12 @@ code { background: rgba(30,27,30,.06); padding: 1px 5px; }
     txt(go, 386, 293, 'Target: a dedicated receiver', 'svg-lbl').setAttribute('style', 'font:700 13.5px Inter,sans-serif;fill:#d10f4f');
 
     var info = [
-      ['scripts/record_session.py · scripts/stream_cyton.py', 'The Cyton streams 8 channels at 250 Hz while on-screen cues tell the subject what to imagine. The raw signal is tiny (about 7 µV) and noisy.'],
-      ['BAND in src/contract.py', 'A bandpass keeps 8–30 Hz, the mu and beta rhythms where imagined movement shows up. The drift and fast noise drop out.'],
-      ['src/loader.py', 'Each trial is cut from 0.5 to 3.5 s after the cue, and that window is what gets classified. Notice C3 quiets down after the cue: that’s the right hand.'],
-      ['src/pipeline.py', 'Common spatial patterns find the channel mixes whose power differs most between the two imagined movements, so each trial becomes a few numbers. CSP is fit inside each cross-validation fold.'],
-      ['src/pipeline.py', 'Linear discriminant analysis draws the line between the two classes. A new trial gets classified by which side it lands on.'],
-      ['scripts/run_decoder.py', 'Live, a ring buffer feeds the same filter and predict steps. The decoder only acts above 0.6 confidence. Right now it moves a cursor; the plan is a dedicated receiver.']
+      ['scripts/record_session.py · scripts/stream_cyton.py', '8 channels at 250 Hz while cues tell the subject what to imagine. The raw signal is tiny and noisy.'],
+      ['BAND in src/contract.py', 'Keep 8–30 Hz, the mu and beta rhythms. Drift and noise drop out.'],
+      ['src/loader.py', 'Cut 0.5–3.5 s after the cue. C3 quiets down: that’s the right hand.'],
+      ['src/pipeline.py', 'Finds the channel mixes that best separate the two movements, so each trial becomes a few numbers.'],
+      ['src/pipeline.py', 'Draws the line between the classes. A new trial is classified by its side.'],
+      ['scripts/run_decoder.py', 'Acts only above 0.6 confidence. Today a cursor; the plan is a dedicated receiver.']
     ];
     var btns = [].slice.call(document.querySelectorAll('#steps button')), fileEl = document.getElementById('pipeFile'), descEl = document.getElementById('pipeDesc'), cur = 0;
     var nextB = document.getElementById('pipeNext'), prevB = document.getElementById('pipePrev');
